@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Badminton League Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <span class="logo">🏸</span>
+      <div>
+        <h1>Badminton League</h1>
+        <p class="subtitle">Player Registration Portal</p>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="profile">My Profile</button>
+    <button class="tab-btn" data-tab="players">Players List</button>
+  </nav>
+
+  <!-- MY PROFILE TAB -->
+  <section id="tab-profile" class="tab-content active">
+    <div class="card">
+      <h2>My Profile</h2>
+
+      <!-- Shown only when user has no local ID saved yet -->
+      <div id="recoverPanel" class="recover-panel" hidden>
+        <p class="recover-title">Already registered on another device?</p>
+        <div class="recover-row">
+          <input type="tel" id="recoverPhone" placeholder="Enter your phone number" />
+          <button id="recoverBtn" class="btn-recover">Load</button>
+        </div>
+        <div id="recoverStatus" class="recover-status"></div>
+        <div class="recover-divider">— or fill in your details below —</div>
+      </div>
+
+      <div class="photo-section">
+        <label class="avatar-wrap" id="avatarWrap" for="photoInput" title="Change photo">
+          <img id="avatarPreview" src="default-avatar.svg" alt="Profile photo" />
+          <span class="avatar-overlay">📷</span>
+        </label>
+        <input type="file" id="photoInput" accept="image/*" hidden />
+        <p class="photo-hint">Tap photo to change</p>
+        <div id="uploadStatus" class="upload-status"></div>
+      </div>
+
+      <form id="profileForm" autocomplete="off">
+        <div class="field">
+          <label for="name">Full Name <span class="required">*</span></label>
+          <input type="text" id="name" placeholder="e.g. Prashanth Kumar" maxlength="60" />
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone Number <span class="required">*</span>
+            <span class="field-note">used to identify your profile</span>
+          </label>
+          <input type="tel" id="phone" placeholder="e.g. 9876543210" maxlength="20" />
+        </div>
+
+        <div class="field">
+          <label for="location">City <span class="optional">(optional)</span></label>
+          <input type="text" id="location" placeholder="e.g. Hyderabad" maxlength="60" />
+        </div>
+
+        <div class="field">
+          <label for="bio">About Me <span class="optional">(optional)</span></label>
+          <textarea id="bio" rows="3" placeholder="Playing since 2015, love doubles..." maxlength="300"></textarea>
+        </div>
+
+        <button type="submit" id="saveBtn" class="btn-primary">Save Profile</button>
+        <div id="saveStatus" class="save-status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- PLAYERS LIST TAB -->
+  <section id="tab-players" class="tab-content">
+    <div class="players-header">
+      <h2>Registered Players</h2>
+      <button class="btn-refresh" id="refreshBtn" title="Refresh list">&#8635; Refresh</button>
+    </div>
+    <div id="playerCount" class="player-count"></div>
+    <div id="playersGrid" class="players-grid">
+      <div class="loading">Loading players...</div>
+    </div>
+  </section>
+
+  <!-- PLAYER DETAIL MODAL -->
+  <div id="playerModal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <img id="modalPhoto" class="modal-photo" src="" alt="" />
+      <h3 id="modalName" class="modal-name"></h3>
+      <div id="modalCity" class="modal-meta"></div>
+      <div id="modalPhone" class="modal-meta"></div>
+      <p id="modalBio" class="modal-bio"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
